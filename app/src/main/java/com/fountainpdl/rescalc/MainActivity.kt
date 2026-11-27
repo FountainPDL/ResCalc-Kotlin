@@ -32,7 +32,7 @@ fun ratio(w: Int, h: Int): String {
     val d = gcd(w, h)
     val r = maxOf(w, h).toDouble() / minOf(w, h)
     val known = listOf(4.0/3 to "4:3", 16.0/10 to "16:10", 16.0/9 to "16:9", 18.0/9 to "18:9", 19.5/9 to "19.5:9", 20.0/9 to "20:9", 21.0/9 to "21:9", 32.0/9 to "32:9")
-    known.firstOrNull { kotlin.math.abs(r - it.first) < 0.02 }?.second ?: "${w/d}:${h/d}"
+    return known.firstOrNull { kotlin.math.abs(r - it.first) < 0.02 }?.second ?: "${w/d}:${h/d}"
 }
 
 class MainActivity : ComponentActivity() {
